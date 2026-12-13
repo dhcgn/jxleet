@@ -7,7 +7,7 @@ import (
 )
 
 func TestParseTestdata(t *testing.T) {
-	f, err := os.Open("testdata/cjxl-help-0.12.0.txt")
+	f, err := os.Open("testdata/cjxl-help-0.13.0.txt")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -21,7 +21,7 @@ func TestParseTestdata(t *testing.T) {
 		t.Fatalf("expected many flags, got %d", len(parsed))
 	}
 
-	set := NewSet("0.12.0", parsed)
+	set := NewSet("0.13.0", parsed)
 
 	cases := []struct {
 		token      string
@@ -106,7 +106,7 @@ func TestValidate(t *testing.T) {
 
 func TestDefaultMatchesTestdata(t *testing.T) {
 	// The committed generated set must stay in sync with the captured help.
-	f, err := os.Open("testdata/cjxl-help-0.12.0.txt")
+	f, err := os.Open("testdata/cjxl-help-0.13.0.txt")
 	if err != nil {
 		t.Fatal(err)
 	}
