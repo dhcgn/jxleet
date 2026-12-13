@@ -1,5 +1,5 @@
 Usage: D:\jxleet\test-bins\cjxl.exe INPUT OUTPUT [OPTIONS...]
-JPEG XL encoder v0.12.0 4128790 [_AVX2_,SSE4,SSE2] {Clang 22.1.3}
+JPEG XL encoder v0.13.0 5a7da83 [_AVX2_,SSE4,SSE2] {Clang 22.1.3}
  INPUT
     the input can be JXL, PPM, PNM, PFM, PAM, PGX, PNG, APNG, GIF, JPEG
  OUTPUT
@@ -33,6 +33,12 @@ Advanced options:
     Target visual distance for the alpha channel, range: 0.0 .. 25.0, default = 0.0.
     0.0 = mathematically lossless. 1.0 = visually lossless.
     Recommended range: 0.5 .. 3.0.
+ --strip_alpha=-1|0|1|2
+    Alpha stripping mode:
+    -1 = Encoder chooses (default: strip if empty for lossy, keep for lossless).
+     0 = Never strip (always keep alpha).
+     1 = Always strip alpha.
+     2 = Strip if empty (fully opaque).
  -p, --progressive
     More progressive/responsive decoding.
  --group_order=0|1
@@ -129,6 +135,9 @@ Options for experimentation / benchmarking:
  --jpeg_reconstruction_cfl=0|1
     Disable/enable chroma-from-luma (CFL) for lossless JPEG reconstruction.
     0 = disable. 1 = enable.
+ --jpeg_reconstruction_lfs=-1|0|1
+    Disable/enable LF Smoothing for lossless JPEG reconstruction.
+    -1 = default (let encoder decide), 0 = disable, 1 = enable.
  --num_reps=REPS
     How many times to compress, for benchmarking.
  --streaming_input
@@ -136,7 +145,7 @@ Options for experimentation / benchmarking:
  --streaming_output
     Enable incremental writing of the output file.
  --output_mode=-1..2
-    Output mode: -1=default (let encoder decide), 0=buffer output internally, 1=streaming with seeking, 2=OOO jxlp (ftyp v1, no seeking required).
+    Output mode: -1 = default (let encoder decide),0 = buffer output internally./n    1 = streaming with seeking, 2 = OOO jxlp(ftyp v1, no seeking required).
  --disable_output
     Do not write an output file.
  --dots=0|1
